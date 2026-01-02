@@ -1,0 +1,8 @@
+[core]
+  editor = nvim
+
+[include]
+  path=~/.config/git/work_environment-config
+
+[trim]
+

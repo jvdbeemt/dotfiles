@@ -1,0 +1,27 @@
+os:
+  copyToClipboardCmd: >
+    if [[ "$TERM" =~ ^(screen|tmux) ]]; then
+      printf "\033Ptmux;\033\033]52;c;$(printf {{text}} | base64 -w 0)\a\033\\" > /dev/tty
+    else
+      printf "\033]52;c;$(printf {{text}} | base64 -w 0)\a" > /dev/tty
+    fi
+
+git:
+    commitPrefix:
+        - pattern: "^(\\w+-\\w+).*"
+          replace: '[$1] '
+customCommands:
+    - key: '<c-g>'
+      context: 'global'
+      command: 'glab mr create --fill --fill-commit-body --title {{.Form.Title | quote }} {{ if ne .Form.Reviewer "<no value>"}}--reviewer {{ .Form.Reviewer | quote }}{{end}} -y'
+      prompts:
+        - type: input
+          title: "Title of merge request"
+          key: "Title"
+        - type: menuFromCommand
+          title: "Reviewer"
+          key: "Reviewer"
+          command: "glab repo contributors"
+          filter: '(?P<label>(?P<reviewer>.+)\t.+)\t.*'
+          valueFormat: '{{.reviewer}}'
+          labelFormat: '{{.label}}'

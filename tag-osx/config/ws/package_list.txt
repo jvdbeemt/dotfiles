@@ -1,0 +1,1 @@
+bat jq yq tmux lazygit zsh kubectl k9s stern tldr eza duf bat diff-so-fancy entr btop sd nvim ansible-language-server ansible-lint pyright ruff hadolint sqlfluff yaml-language-server bash bc coreutils gawk gh glab gsed jq nowplaying-cli alfred fzf

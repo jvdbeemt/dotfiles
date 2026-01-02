@@ -1,0 +1,8 @@
+export AWS_ACCESS_KEY_ID="$(rbw get 'aws-laptop-accesskey' -f 'username')"
+export AWS_SECRET_ACCESS_KEY="$(rbw get 'aws-laptop-accesskey' -f 'password')"
+export TF_VAR_APPLE_SERVICES_ID="$(rbw get 'apple_blokje_sso_keys' -f 'services_id')"
+export TF_VAR_APPLE_PRIVATE_KEY="$(rbw get 'apple_blokje_sso_keys' -f 'private_key' | base64 -d)"
+export TF_VAR_APPLE_KEY_ID="$(rbw get 'apple_blokje_sso_keys' -f 'key_id')"
+export TF_VAR_APPLE_TEAM_ID="$(rbw get 'apple_blokje_sso_keys' -f 'services_id')"
+export TF_VAR_GOOGLE_AUTH_CLIENT_ID="$(rbw get 'google_blokje_sso_keys' -f 'auth_client_id')"
+export TF_VAR_GOOGLE_AUTH_CLIENT_SECRET="$(rbw get 'google_blokje_sso_keys' -f 'auth_client_secret')"

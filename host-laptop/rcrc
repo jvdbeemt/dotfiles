@@ -1,0 +1,5 @@
+TAGS="osx"
+HOSTNAME=laptop
+DOTFILES_DIRS="$HOME/.dotfiles"
+EXCLUDES="README.md linux-bootstrap.sh osx-bootstrap.sh"
+UNDOTTED="Brewfile Library"

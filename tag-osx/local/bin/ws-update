@@ -1,0 +1,16 @@
+#!/bin/bash
+
+which brew >/dev/null
+if [ $? -ne 0 ]; then
+  echo "Missing homebrew, installing"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+echo "Updating lazyvim"
+nvim --headless "+Lazy! sync" +qa
+
+pkglist=$(cat ~/.config/ws/package_list.txt)
+echo
+echo "Updating brew packages"
+brew install $pkglist
+brew upgrade
